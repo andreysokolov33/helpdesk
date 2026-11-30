@@ -126,8 +126,27 @@ function EmailValue({ email, isJuridical }: { email: string | null; isJuridical:
   );
 }
 
-function PhoneValue({ phone }: { phone: string | null }) {
+function PhoneValue({ phone, gmt }: { phone: string | null; gmt: number | null | undefined }) {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    setNow(new Date());
+    const id = window.setInterval(() => setNow(new Date()), 1_000);
+    return () => window.clearInterval(id);
+  }, [gmt]);
+
   if (!phone) return <span className="up-v">—</span>;
+  if (gmt != null) {
+    const hour = new Date(now.getTime() + gmt * 3_600_000).getUTCHours();
+    if (hour >= 20 || hour < 9) {
+      return (
+        <span className="up-v bad">
+          Неподходящее время звонка
+          <span className="up-call-time-note">(доступно с 20:00 до 9:00 по местному времени)</span>
+        </span>
+      );
+    }
+  }
   const display = formatPhoneDisplay(phone);
   return (
     <button
@@ -949,7 +968,7 @@ export default function UserProfilePage() {
                   </div>
                   <div className="up-kv">
                     <span className="up-k">Телефон</span>
-                    <PhoneValue phone={p.phone} />
+                    <PhoneValue phone={p.phone} gmt={p.gmt} />
                   </div>
                   <div className="up-kv up-kv--multiline">
                     <span className="up-k">Адрес</span>

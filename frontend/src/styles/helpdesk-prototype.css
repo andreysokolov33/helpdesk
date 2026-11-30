@@ -1474,6 +1474,7 @@ a.up-btn{display:inline-flex;align-items:center;justify-content:center;text-deco
 .up-v{font-weight:600;text-align:right;color:var(--ink)}
 .up-v.ok{color:var(--ok)}
 .up-v.bad{color:var(--red)}
+.up-call-time-note{display:block;font-size:12px;font-weight:400;line-height:1.35}
 .up-actions{display:flex;flex-wrap:wrap;gap:6px}
 .up-tariff-title{margin-bottom:10px}
 .up-tariff-empty,
