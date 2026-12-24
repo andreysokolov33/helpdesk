@@ -842,6 +842,12 @@ def _tracker_list_status_sources_sql(*, closed: bool) -> str:
     return f"""
         tt.status IN ({status_in})
         AND COALESCE(tt.source, 'call_center') IN ({sources_in})
+        AND NOT EXISTS (
+            SELECT 1 FROM users."user" subscriber
+            WHERE tt.object_type = 'user'
+              AND subscriber.id = tt.user_id
+              AND subscriber.test_user = 1
+        )
     """
 
 
